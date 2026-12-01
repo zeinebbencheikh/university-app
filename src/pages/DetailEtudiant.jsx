@@ -1,15 +1,40 @@
 import { useContext } from "react";
 import { Link, useParams } from "react-router-dom";
 import StudentContext from "../context/StudentContext.js";
+import { imageParDefaut } from "../data/student.js";
 
 function DetailEtudiant() {
   // Récupérer l'identifiant présent dans l'URL : /etudiants/:id
   const { id } = useParams();
 
   // Accéder directement à la liste partagée
-  const { etudiants } = useContext(StudentContext);
+  const { etudiants, loading, error } = useContext(StudentContext);
 
-  const etudiant = etudiants.find((e) => e.id === Number(id));
+  // Les identifiants générés par JSON Server sont des chaînes
+  const etudiant = etudiants.find((e) => String(e.id) === id);
+
+  if (loading) {
+    return (
+      <main className="container page">
+        <p className="message">Chargement de l'étudiant...</p>
+      </main>
+    );
+  }
+
+  if (error && !etudiant) {
+    return (
+      <main className="container page">
+        <div className="message message-error" role="alert">
+          <p>{error}</p>
+        </div>
+        <div className="page-actions">
+          <Link className="contact-button" to="/etudiants">
+            Retour à la liste
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   if (!etudiant) {
     return (
@@ -35,7 +60,7 @@ function DetailEtudiant() {
         <div className="student-card-header">
           <img
             className="student-image"
-            src={etudiant.image}
+            src={etudiant.image || imageParDefaut}
             alt={`Photo de ${etudiant.nom} ${etudiant.prenom}`}
           />
           <span className="student-badge">Étudiant</span>
@@ -54,13 +79,13 @@ function DetailEtudiant() {
             <a href={`mailto:${etudiant.email}`}>{etudiant.email}</a>
           </p>
           <p>
-            <strong>Téléphone :</strong> {etudiant.tel}
+            <strong>Téléphone :</strong> {etudiant.telephone}
           </p>
           <p>
             <strong>Filière :</strong> {etudiant.filiere}
           </p>
           <p>
-            <strong>Année d'étude :</strong> {etudiant.annee}
+            <strong>Année d'étude :</strong> {etudiant.anneeEtude}
           </p>
           <p>
             <strong>Groupe :</strong> {etudiant.groupe}

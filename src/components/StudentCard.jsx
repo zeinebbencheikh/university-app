@@ -2,6 +2,7 @@
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import StudentContext from "../context/StudentContext.js";
+import { imageParDefaut } from "../data/student.js";
 
 function StudentCard({
   id,
@@ -32,7 +33,7 @@ function StudentCard({
       <div className="student-card-header">
         <img
           className="student-image"
-          src={image}
+          src={image || imageParDefaut}
           alt={`Photo de ${nom}`}
         />
 
@@ -51,7 +52,7 @@ function StudentCard({
 
             <p>
               <strong>Téléphone :</strong>
-              <a href={`tel:${tel.replaceAll(" ", "")}`}>{tel}</a>
+              <a href={`tel:${(tel || "").replaceAll(" ", "")}`}>{tel}</a>
             </p>
           </>
         )}
