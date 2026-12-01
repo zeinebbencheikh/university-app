@@ -1,11 +1,13 @@
+import { Link } from "react-router-dom";
+
 function Navbar() {
-    return (
-      <nav className="navbar" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
-        <a href="#etudiants">Étudiants</a>
-        <a href="#apropos">À propos</a>
-      </nav>
-    );
-  }
-  
-  export default Navbar;
+  return (
+    <nav className="navbar" aria-label="Navigation principale">
+      <Link to="/">Accueil</Link>
+      <Link to="/etudiants">Étudiants</Link>
+      <Link to="/contact">Contact</Link>
+    </nav>
+  );
+}
+
+export default Navbar;
