@@ -10,9 +10,9 @@ function StudentForm({
   const [nom, setNom] = useState(etudiantAModifier?.nom || "");
   const [prenom, setPrenom] = useState(etudiantAModifier?.prenom || "");
   const [email, setEmail] = useState(etudiantAModifier?.email || "");
-  const [telephone, setTelephone] = useState(etudiantAModifier?.tel || "");
+  const [telephone, setTelephone] = useState(etudiantAModifier?.telephone || "");
   const [filiere, setFiliere] = useState(etudiantAModifier?.filiere || "");
-  const [anneeEtude, setAnneeEtude] = useState(etudiantAModifier?.annee || "");
+  const [anneeEtude, setAnneeEtude] = useState(etudiantAModifier?.anneeEtude || "");
   const [groupe, setGroupe] = useState(etudiantAModifier?.groupe || "");
   const [ville, setVille] = useState(etudiantAModifier?.ville || "");
   const [image, setImage] = useState("");
@@ -158,7 +158,11 @@ function StudentForm({
           onChange={(e) => {
             const fichier = e.target.files[0];
             if (fichier) {
-              setImage(URL.createObjectURL(fichier));
+              // Convertir l'image en texte (base64) pour pouvoir
+              // l'enregistrer dans db.json via l'API
+              const lecteur = new FileReader();
+              lecteur.onload = () => setImage(lecteur.result);
+              lecteur.readAsDataURL(fichier);
             }
           }}
         />
