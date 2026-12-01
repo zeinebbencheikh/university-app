@@ -1,5 +1,7 @@
 
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { Link } from "react-router-dom";
+import StudentContext from "../context/StudentContext.js";
 
 function StudentCard({
   id,
@@ -12,9 +14,11 @@ function StudentCard({
   groupe,
   ville,
   image,
-  onSupprimer,
   onModifier,
 }) {
+  // La suppression est récupérée directement depuis le contexte
+  const { supprimerEtudiant } = useContext(StudentContext);
+
   // État des coordonnées
   const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
 
@@ -76,6 +80,10 @@ function StudentCard({
             : "Afficher les coordonnées"}
         </button>
 
+        <Link className="contact-button" to={`/etudiants/${id}`}>
+          Voir détails
+        </Link>
+
         <a className="contact-button" href={`mailto:${email}`}>
           Contactez-moi
         </a>
@@ -84,7 +92,7 @@ function StudentCard({
           Modifier
         </button>
 
-        <button onClick={() => onSupprimer(id)}>
+        <button onClick={() => supprimerEtudiant(id)}>
           Supprimer
         </button>
       </div>
