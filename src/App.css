@@ -321,7 +321,6 @@ button:focus-visible,
   margin: 0 auto;
 }
 
-/* TP6 — chargement et erreurs */
 .message {
   max-width: 700px;
   margin: 0 auto 20px;
