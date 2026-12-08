@@ -1,7 +1,5 @@
-// Adresse de l'API REST (JSON Server) : http://localhost:3000/students
 const API_URL = "http://localhost:3000/students";
 
-// GET : récupérer tous les étudiants
 export async function getStudents() {
   const response = await fetch(API_URL);
 
@@ -12,7 +10,6 @@ export async function getStudents() {
   return await response.json();
 }
 
-// GET : récupérer un étudiant selon son identifiant
 export async function getStudent(id) {
   const response = await fetch(`${API_URL}/${id}`);
 
@@ -23,7 +20,6 @@ export async function getStudent(id) {
   return await response.json();
 }
 
-// POST : ajouter un étudiant (JSON Server génère l'id automatiquement)
 export async function addStudent(student) {
   const response = await fetch(API_URL, {
     method: "POST",
@@ -38,7 +34,6 @@ export async function addStudent(student) {
   return await response.json();
 }
 
-// PUT : remplacer les informations d'un étudiant existant
 export async function updateStudent(id, student) {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "PUT",
@@ -53,7 +48,6 @@ export async function updateStudent(id, student) {
   return await response.json();
 }
 
-// DELETE : supprimer un étudiant
 export async function deleteStudent(id) {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "DELETE",

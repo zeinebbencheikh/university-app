@@ -158,8 +158,6 @@ function StudentForm({
           onChange={(e) => {
             const fichier = e.target.files[0];
             if (fichier) {
-              // Convertir l'image en texte (base64) pour pouvoir
-              // l'enregistrer dans db.json via l'API
               const lecteur = new FileReader();
               lecteur.onload = () => setImage(lecteur.result);
               lecteur.readAsDataURL(fichier);

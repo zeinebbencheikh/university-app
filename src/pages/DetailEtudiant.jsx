@@ -10,7 +10,6 @@ function DetailEtudiant() {
   // Accéder directement à la liste partagée
   const { etudiants, loading, error } = useContext(StudentContext);
 
-  // Les identifiants générés par JSON Server sont des chaînes
   const etudiant = etudiants.find((e) => String(e.id) === id);
 
   if (loading) {

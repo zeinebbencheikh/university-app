@@ -4,7 +4,6 @@ import StudentCard from "../components/StudentCard.jsx";
 import StudentForm from "../components/StudentForm.jsx";
 
 function Etudiants() {
-  // Données et opérations CRUD récupérées depuis le contexte
   const {
     etudiants,
     loading,
@@ -19,7 +18,6 @@ function Etudiants() {
   const [afficherFormulaire, setAfficherFormulaire] = useState(false);
   const [etudiantAModifier, setEtudiantAModifier] = useState(null);
 
-  // Ajouter un étudiant puis fermer le formulaire si l'API a répondu
   const handleAjouter = async (nouvelEtudiant) => {
     const reussi = await ajouterEtudiant(nouvelEtudiant);
     if (reussi) {
@@ -60,7 +58,6 @@ function Etudiants() {
         Année universitaire 2026/2027 — GLSI 2
       </p>
 
-      {/* Erreur */}
       {error && (
         <div className="message message-error" role="alert">
           <p>{error}</p>
@@ -68,7 +65,6 @@ function Etudiants() {
         </div>
       )}
 
-      {/* Chargement */}
       {loading ? (
         <p className="message">Chargement des étudiants...</p>
       ) : (
@@ -92,7 +88,6 @@ function Etudiants() {
             </button>
           </div>
 
-          {/* Formulaire d'ajout ou de modification */}
           {afficherFormulaire && (
             <StudentForm
               key={etudiantAModifier ? etudiantAModifier.id : "nouveau"}
